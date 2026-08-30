@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lê Vũ Hà | Portfolio – Editor & Vận hành TMĐT (Shopify, TikTok Shop)</title>
+  <meta name="description" content="Portfolio cá nhân của Lê Vũ Hà – Thực tập sinh Editor, chuyên viên vận hành gian hàng Shopify & TikTok Shop, tốt nghiệp CNTT (GPA 3.62 Giỏi).">
+  <meta name="keywords" content="Lê Vũ Hà, Portfolio, Editor, Vận hành TMĐT, Shopify, TikTok Shop, CapCut, Canva, Hai Bà Trưng Hà Nội">
+  <meta name="author" content="Lê Vũ Hà">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Lê Vũ Hà | Portfolio – Editor & Vận hành TMĐT">
+  <meta property="og:description" content="Khám phá kinh nghiệm biên tập nội dung, thiết kế visual và vận hành thương mại điện tử của Lê Vũ Hà.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Inline theme detection to prevent flash -->
+  <script>
+    (function() {
+      const saved = localStorage.getItem('portfolio_theme');
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-bar" id="scrollProgress"></div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="logo" aria-label="Trang chủ Lê Vũ Hà">
+        <span class="logo-circle">
+          <img src="assets/avatar.jpg" alt="Lê Vũ Hà" class="logo-avatar-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <span class="logo-fallback">H</span>
+        </span>
+        <span class="logo-text">Lê Vũ Hà<span class="dot">.</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#hero" class="nav-link active">Trang chủ</a>
+        <a href="#about" class="nav-link">Về tôi</a>
+        <a href="#experience" class="nav-link">Kinh nghiệm</a>
+        <a href="#skills" class="nav-link">Kỹ năng</a>
+        <a href="#contact" class="nav-link">Liên hệ</a>
+        
+        <!-- Theme Toggle Button Desktop -->
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Chuyển đổi Sáng / Tối">
+          <svg class="sun-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="moon-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Hợp tác ngay</a>
+      </nav>
+
+      <!-- Mobile Actions (Theme Toggle & Hamburger) -->
+      <div class="mobile-actions">
+        <button class="theme-toggle-btn mobile-theme-btn" id="themeToggleBtnMobile" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Chuyển đổi Sáng / Tối">
+          <svg class="sun-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="moon-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Mở thực đơn" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#hero" class="mobile-nav-link">Trang chủ</a>
+      <a href="#about" class="mobile-nav-link">Về tôi & Học vấn</a>
+      <a href="#experience" class="mobile-nav-link">Kinh nghiệm</a>
+      <a href="#skills" class="mobile-nav-link">Kỹ năng</a>
+      <a href="#contact" class="mobile-nav-link">Liên hệ</a>
+      <div class="mobile-cta-box">
+        <a href="#contact" class="btn btn-primary btn-block">Liên hệ hợp tác</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-container">
+        <div class="hero-content reveal-on-scroll">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>Sẵn sàng nhận cơ hội việc làm & hợp tác</span>
+          </div>
+
+          <h1 class="hero-title">
+            Xin chào, tôi là <span class="highlight-text">Lê Vũ Hà</span>
+          </h1>
+
+          <!-- Dynamic Typing Subtitle -->
+          <div class="hero-subtitle">
+            <span class="role-badge-prefix">Chuyên môn:</span>
+            <span class="typing-wrapper">
+              <span class="typing-text" id="typingText">Editor Video & Visual</span>
+              <span class="typing-cursor">|</span>
+            </span>
+          </div>
+
+          <p class="hero-desc">
+            Thực tập sinh Editor với nền tảng tư duy <strong>Công nghệ thông tin (GPA 3.62 – Giỏi)</strong>. Kinh nghiệm thực chiến cắt ghép & dựng video, thiết kế hình ảnh và tối ưu hóa vận hành gian hàng trên <strong>Shopify & TikTok Shop</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <div class="hero-btn-row">
+              <a href="#experience" class="btn btn-primary">
+                <span>Xem kinh nghiệm</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+              <a href="#contact" class="btn btn-outline">
+                <span>Liên hệ trao đổi</span>
+              </a>
+            </div>
+            <a href="tel:0383799525" class="btn btn-secondary quick-call-btn" title="Gọi trực tiếp 0383.799.525">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>0383.799.525</span>
+            </a>
+          </div>
+
+          <!-- Quick stats / Highlights pills -->
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-number">3.62</span>
+              <span class="metric-label">GPA Giỏi (CNTT)</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-number">2+ Sàn</span>
+              <span class="metric-label">Shopify & TikTok</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-number">Đa nhiệm</span>
+              <span class="metric-label">Content & Vận hành</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Visual Card -->
+        <div class="hero-visual reveal-on-scroll delay-1">
+          <div class="profile-card">
+            <div class="profile-card-glow"></div>
+            
+            <div class="profile-avatar-wrapper">
+              <div class="profile-avatar">
+                <img src="assets/avatar.jpg" alt="Lê Vũ Hà">
+                <div class="avatar-status-badge" title="Đang sẵn sàng làm việc"></div>
+              </div>
+              <div class="profile-header-info">
+                <h3 class="profile-name">Lê Vũ Hà</h3>
+                <p class="profile-sub">Editor & E-Com Specialist</p>
+                <div class="profile-location">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <span>Hai Bà Trưng, Hà Nội</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-card-details">
+              <div class="profile-detail-row">
+                <span class="detail-icon">🎓</span>
+                <div class="detail-text">
+                  <span class="detail-title">Cử nhân CNTT – HUBT</span>
+                  <span class="detail-desc">GPA 3.62 / 4.0 – Tốt nghiệp loại Giỏi</span>
+                </div>
+              </div>
+
+              <div class="profile-detail-row">
+                <span class="detail-icon">🎬</span>
+                <div class="detail-text">
+                  <span class="detail-title">Biên tập & Thiết kế visual</span>
+                  <span class="detail-desc">CapCut, Canva, Video ngắn, Banner quảng cáo</span>
+                </div>
+              </div>
+
+              <div class="profile-detail-row">
+                <span class="detail-icon">🛍️</span>
+                <div class="detail-text">
+                  <span class="detail-title">Quản trị & Vận hành TMĐT</span>
+                  <span class="detail-desc">Shopify Store & TikTok Shop Seller Center</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-card-footer">
+              <a href="mailto:ha9019951@gmail.com" class="profile-mail-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>ha9019951@gmail.com</span>
+              </a>
+              <button class="btn-copy-mini" id="copyHeroMailBtn" title="Sao chép email" data-copy="ha9019951@gmail.com">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & EDUCATION SECTION -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-heading text-center reveal-on-scroll">
+          <span class="section-tag">Giới thiệu & Học vấn</span>
+          <h2 class="section-title">Hành trình và Nền tảng vững chắc</h2>
+          <p class="section-desc">
+            Sự kết hợp giữa tư duy công nghệ thông tin logic, con mắt biên tập nội dung thẩm mỹ và kinh nghiệm thực tiễn về sàn thương mại điện tử.
+          </p>
+        </div>
+
+        <!-- Interactive Section Tabs (Tối ưu cực gọn trên mobile) -->
+        <div class="about-tabs-nav reveal-on-scroll">
+          <button class="about-tab-btn active" data-tab="about-story" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Về bản thân</span>
+          </button>
+          <button class="about-tab-btn" data-tab="about-edu" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            <span>Học vấn CNTT (GPA 3.62)</span>
+          </button>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left: Personal Story & Philosophy -->
+          <div class="about-story-card about-card-pane active reveal-on-scroll" id="aboutStoryPane">
+            <div class="card-icon-header">
+              <span class="header-icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              </span>
+              <h3>Về bản thân tôi</h3>
+            </div>
+            <p>
+              Tôi là một <strong>Thực tập sinh Editor</strong> đầy nhiệt huyết, hướng tới việc xây dựng các nội dung số truyền tải thông điệp mạnh mẽ và có giá trị chuyển đổi cao. 
+            </p>
+            <p>
+              Không chỉ dừng lại ở việc cắt ghép hình ảnh và video thông thường, tôi tận dụng lợi thế tư duy kỹ thuật để tối ưu hóa quy trình làm việc, tìm tòi công cụ mới và nghiên cứu sâu hành vi người tiêu dùng trên các sàn TMĐT như <strong>Shopify</strong> và <strong>TikTok Shop</strong>.
+            </p>
+            <p>
+              Mục tiêu của tôi là liên tục trau dồi chuyên môn, đóng góp vào sự phát triển toàn diện của thương hiệu từ khâu <em>ý tưởng visual</em> đến <em>khâu vận hành đơn hàng</em>.
+            </p>
+
+            <div class="value-bullets">
+              <div class="value-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C6239" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Chủ động & Học hỏi nhanh:</strong> Nhanh nhạy nắm bắt các xu hướng video ngắn và thuật toán nền tảng.</span>
+              </div>
+              <div class="value-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C6239" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Tỉ mỉ & Trách nhiệm:</strong> Chăm chút từng khung hình, âm thanh, thông tin chi tiết sản phẩm và chỉ số kho hàng.</span>
+              </div>
+              <div class="value-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C6239" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Tư duy gắn liền chuyển đổi:</strong> Video và hình ảnh không chỉ đẹp mà phải hỗ trợ bán hàng hiệu quả.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Education Card -->
+          <div class="education-card about-card-pane reveal-on-scroll delay-1" id="aboutEduPane">
+            <div class="card-icon-header">
+              <span class="header-icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+              </span>
+              <h3>Học vấn tiêu biểu</h3>
+            </div>
+
+            <div class="edu-main-block">
+              <div class="edu-badge-grade">GPA 3.62 / 4.0 • Xếp loại Giỏi</div>
+              <h4 class="edu-school">Đại học Kinh doanh và Công nghệ Hà Nội (HUBT)</h4>
+              <div class="edu-major">Chuyên ngành: <strong>Công nghệ thông tin (IT)</strong></div>
+            </div>
+
+            <div class="edu-points">
+              <div class="edu-point">
+                <span class="point-num">01</span>
+                <div>
+                  <strong>Tư duy logic & giải thuật:</strong> Khả năng phân tích hệ thống, tiếp cận nhanh chóng với các nền tảng CMS, dashboard quản trị bán hàng và công cụ kỹ thuật số.
+                </div>
+              </div>
+
+              <div class="edu-point">
+                <span class="point-num">02</span>
+                <div>
+                  <strong>Kỹ năng số & Xử lý dữ liệu:</strong> Khai thác tốt các công cụ văn phòng nâng cao, tối ưu bảng biểu kiểm soát hàng hóa và báo cáo doanh số chi tiết.
+                </div>
+              </div>
+
+              <div class="edu-point">
+                <span class="point-num">03</span>
+                <div>
+                  <strong>Tự học & Thích ứng công nghệ:</strong> Nền tảng CNTT giúp việc làm quen các tính năng mới của Shopify, API hay thuật toán TikTok Shop trở nên dễ dàng và chuẩn xác.
+                </div>
+              </div>
+            </div>
+
+            <div class="edu-quote">
+              "Nền tảng công nghệ giúp tôi kết nối mạch lạc giữa khâu sáng tạo nội dung thị giác và khâu vận hành hệ thống thương mại điện tử."
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="section experience-section" id="experience">
+      <div class="container">
+        <div class="section-heading text-center reveal-on-scroll">
+          <span class="section-tag">Kinh nghiệm thực tế</span>
+          <h2 class="section-title">Các dự án & Vị trí đã trải qua</h2>
+          <p class="section-desc">
+            Từ trải nghiệm tư vấn bán hàng trực tiếp đến dựng video sáng tạo và vận hành trọn vẹn gian hàng trực tuyến.
+          </p>
+        </div>
+
+        <div class="timeline-container">
+          <!-- Timeline Item 1 -->
+          <div class="timeline-item reveal-on-scroll">
+            <div class="timeline-marker">
+              <div class="marker-dot"></div>
+              <div class="marker-icon">🛍️</div>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <span class="timeline-company">HKM Group</span>
+                  <h3 class="timeline-role">Dev/Des & Vận hành Shopify, TikTok Shop</h3>
+                </div>
+                <span class="timeline-badge badge-primary">TMĐT & Thiết kế</span>
+              </div>
+
+              <div class="timeline-body">
+                <p class="timeline-summary">
+                  Đảm nhiệm phối hợp giữa việc thiết kế giao diện gian hàng, chuẩn bị tài nguyên đồ họa và quản trị quy trình bán lẻ trực tuyến trên hai nền tảng trọng điểm.
+                </p>
+                <button class="btn-toggle-tasks" type="button" aria-expanded="false">
+                  <span class="toggle-label">Chi tiết công việc</span>
+                  <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <ul class="timeline-tasks">
+                  <li>
+                    <strong>Tối ưu giao diện & Visual Store:</strong> Thiết kế banner, hình ảnh mô tả sản phẩm (hero banner, lifestyle images, infographics) đồng bộ nhận diện thương hiệu trên Shopify.
+                  </li>
+                  <li>
+                    <strong>Vận hành TikTok Shop Seller Center:</strong> Tạo danh mục sản phẩm, viết tiêu đề & mô tả chuẩn SEO sàn, cài đặt chính sách giá, ưu đãi và chương trình flash sale.
+                  </li>
+                  <li>
+                    <strong>Xử lý đơn hàng & Điều phối:</strong> Giám sát luồng đơn hàng mới, phối hợp cùng đơn vị vận chuyển, kiểm soát tỷ lệ hủy và giải quyết khiếu nại khách hàng.
+                  </li>
+                  <li>
+                    <strong>Hỗ trợ kỹ thuật nhẹ:</strong> Tinh chỉnh layout theme, cài đặt các app bổ trợ trên Shopify phục vụ upsell, cross-sell và trải nghiệm thanh toán thuận tiện.
+                  </li>
+                </ul>
+
+                <div class="timeline-tags">
+                  <span class="tag">Shopify</span>
+                  <span class="tag">TikTok Shop</span>
+                  <span class="tag">Web Design/Dev</span>
+                  <span class="tag">Quản trị sản phẩm</span>
+                  <span class="tag">Xử lý đơn hàng</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="timeline-item reveal-on-scroll delay-1">
+            <div class="timeline-marker">
+              <div class="marker-dot"></div>
+              <div class="marker-icon">🎬</div>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <span class="timeline-company">MMO Kid</span>
+                  <h3 class="timeline-role">Editor (Chỉnh sửa video, hình ảnh)</h3>
+                </div>
+                <span class="timeline-badge badge-secondary">Sáng tạo nội dung</span>
+              </div>
+
+              <div class="timeline-body">
+                <p class="timeline-summary">
+                  Trực tiếp sản xuất và biên tập các ấn phẩm video/ảnh phục vụ mục tiêu lan tỏa thương hiệu và thúc đẩy tương tác trên mạng xã hội.
+                </p>
+                <button class="btn-toggle-tasks" type="button" aria-expanded="false">
+                  <span class="toggle-label">Chi tiết công việc</span>
+                  <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <ul class="timeline-tasks">
+                  <li>
+                    <strong>Biên tập video đa nền tảng:</strong> Thực hiện cắt ghép, dựng nhịp điệu (pacing) video phù hợp xu hướng ngắn (TikTok, YouTube Shorts, Reels), tạo subtitle thu hút và chèn sound effects sống động.
+                  </li>
+                  <li>
+                    <strong>Thiết kế Thumbnail & Đồ họa quảng cáo:</strong> Sử dụng Canva và các công cụ chỉnh sửa để thiết kế ảnh bìa bắt mắt, gia tăng tỷ lệ nhấp chuột (CTR).
+                  </li>
+                  <li>
+                    <strong>Chỉnh sửa hình ảnh chất lượng cao:</strong> Chỉnh màu, tách nền, tút lại visual sản phẩm phục vụ các chiến dịch truyền thông đa kênh.
+                  </li>
+                  <li>
+                    <strong>Đảm bảo tiến độ & Format:</strong> Bàn giao sản phẩm đúng deadline, tối ưu tỷ lệ khung hình 9:16 và 16:9 phù hợp từng kênh xuất bản.
+                  </li>
+                </ul>
+
+                <div class="timeline-tags">
+                  <span class="tag">CapCut</span>
+                  <span class="tag">Canva</span>
+                  <span class="tag">Video Editing</span>
+                  <span class="tag">Thumbnail Design</span>
+                  <span class="tag">Social Media Content</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3 -->
+          <div class="timeline-item reveal-on-scroll delay-2">
+            <div class="timeline-marker">
+              <div class="marker-dot"></div>
+              <div class="marker-icon">🤝</div>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <span class="timeline-company">CIA PL</span>
+                  <h3 class="timeline-role">Chuyên viên Sale (Tư vấn bán hàng)</h3>
+                </div>
+                <span class="timeline-badge badge-neutral">Kinh doanh & Khách hàng</span>
+              </div>
+
+              <div class="timeline-body">
+                <p class="timeline-summary">
+                  Trực tiếp tiếp cận khách hàng, lắng nghe nhu cầu và hoàn thiện kỹ năng thấu hiểu tâm lý mua sắm – yếu tố nền tảng để làm nội dung bán hàng xuất sắc.
+                </p>
+                <button class="btn-toggle-tasks" type="button" aria-expanded="false">
+                  <span class="toggle-label">Chi tiết công việc</span>
+                  <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <ul class="timeline-tasks">
+                  <li>
+                    <strong>Tư vấn giải pháp phù hợp:</strong> Giới thiệu tính năng, giải đáp thắc mắc và xử lý từ chối của khách hàng nhằm tối ưu hóa tỷ lệ chuyển đổi.
+                  </li>
+                  <li>
+                    <strong>Chăm sóc khách hàng & Theo dõi:</strong> Duy trì mối quan hệ tốt đẹp sau bán, thu thập phản hồi của người tiêu dùng để cải thiện dịch vụ.
+                  </li>
+                  <li>
+                    <strong>Rèn luyện kỹ năng mềm quan trọng:</strong> Khả năng giao tiếp khéo léo, đàm phán linh hoạt và chịu được áp lực doanh số trong môi trường năng động.
+                  </li>
+                </ul>
+
+                <div class="timeline-tags">
+                  <span class="tag">Bán hàng</span>
+                  <span class="tag">Chăm sóc khách hàng</span>
+                  <span class="tag">Thấu hiểu Insight</span>
+                  <span class="tag">Giao tiếp & Đàm phán</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-heading text-center reveal-on-scroll">
+          <span class="section-tag">Năng lực chuyên môn</span>
+          <h2 class="section-title">Kỹ năng & Bộ công cụ sử dụng</h2>
+          <p class="section-desc">
+            Sự am hiểu chuyên sâu về các phần mềm sáng tạo, công cụ văn phòng và hệ thống quản trị thương mại điện tử.
+          </p>
+        </div>
+
+        <!-- Skills Category Filter (Gọn gàng và mượt mà trên Mobile) -->
+        <div class="skills-filter-nav reveal-on-scroll">
+          <button class="skill-filter-btn active" data-filter="all" type="button">🌟 Tất cả kỹ năng</button>
+          <button class="skill-filter-btn" data-filter="visual" type="button">🎬 Content & Visual</button>
+          <button class="skill-filter-btn" data-filter="ecommerce" type="button">🛍️ Sàn TMĐT</button>
+          <button class="skill-filter-btn" data-filter="office" type="button">💻 Tin học & IT</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Skill Group 1: Content & Visual -->
+          <div class="skill-category-card reveal-on-scroll" data-skill-cat="visual">
+            <div class="category-header">
+              <div class="category-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+              </div>
+              <div>
+                <h3 class="category-title">Chỉnh sửa & Thiết kế Visual</h3>
+                <p class="category-subtitle">Biên tập video ngắn, ảnh & truyền thông</p>
+              </div>
+            </div>
+
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">CapCut (Mobile & PC)</span>
+                  <span class="skill-level-text">Thành thạo</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" style="width: 90%;"></div>
+                </div>
+                <p class="skill-note">Dựng video nhịp nhàng, cắt ghép hiệu ứng, chèn subtitle tự động, bắt trend TikTok/Reels.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Canva Pro</span>
+                  <span class="skill-level-text">Thành thạo</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" style="width: 92%;"></div>
+                </div>
+                <p class="skill-note">Thiết kế banner sàn, thumbnail YouTube, poster, mockup sản phẩm đồng bộ nhận diện.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Chỉnh sửa Video & Hình ảnh</span>
+                  <span class="skill-level-text">Nâng cao</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" style="width: 85%;"></div>
+                </div>
+                <p class="skill-note">Chỉnh màu (Color grading cơ bản), tách nền, tối ưu tỷ lệ khung hình cho từng nền tảng.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Group 2: E-Commerce Operations -->
+          <div class="skill-category-card reveal-on-scroll delay-1" data-skill-cat="ecommerce">
+            <div class="category-header">
+              <div class="category-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+              </div>
+              <div>
+                <h3 class="category-title">Vận hành Sàn Thương mại điện tử</h3>
+                <p class="category-subtitle">Quản lý gian hàng & tối ưu doanh số</p>
+              </div>
+            </div>
+
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Shopify Store Management</span>
+                  <span class="skill-level-text">Vững vàng</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" style="width: 85%;"></div>
+                </div>
+                <p class="skill-note">Quản lý kho sản phẩm, tinh chỉnh theme, cấu hình app hỗ trợ bán hàng, kiểm soát vận đơn.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">TikTok Shop Seller Center</span>
+                  <span class="skill-level-text">Thành thạo</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" style="width: 88%;"></div>
+                </div>
+                <p class="skill-note">Đăng bài chuẩn SEO, quản lý chiến dịch khuyến mãi, xử lý khiếu nại và theo dõi đơn hàng.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Quản lý Sản phẩm & Tồn kho</span>
+                  <span class="skill-level-text">Tốt</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" style="width: 82%;"></div>
+                </div>
+                <p class="skill-note">Phân loại SKU, cập nhật số lượng tồn, kiểm soát chi tiết biến thể và tình trạng hàng hóa.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Group 3: Office & Tech -->
+          <div class="skill-category-card reveal-on-scroll delay-2" data-skill-cat="office">
+            <div class="category-header">
+              <div class="category-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              </div>
+              <div>
+                <h3 class="category-title">Tin học & Kỹ năng Bổ trợ</h3>
+                <p class="category-subtitle">Công cụ văn phòng & nền tảng CNTT</p>
+              </div>
+            </div>
+
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Word, Excel, PowerPoint</span>
+                  <span class="skill-level-text">Thành thạo</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" style="width: 90%;"></div>
+                </div>
+                <p class="skill-note">Xử lý dữ liệu bảng biểu, hàm tính toán cơ bản/trung cấp trên Excel, soạn thảo báo cáo chuẩn.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Tư duy CNTT & Web Layout</span>
+                  <span class="skill-level-text">Vững chắc (GPA 3.62)</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" style="width: 88%;"></div>
+                </div>
+                <p class="skill-note">Hiểu biết về cấu trúc web, logic hệ thống, hỗ trợ chỉnh sửa code giao diện nhẹ nhàng khi cần.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Giao tiếp & Tư vấn Bán hàng</span>
+                  <span class="skill-level-text">Tốt</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" style="width: 85%;"></div>
+                </div>
+                <p class="skill-note">Kinh nghiệm sale từ CIA PL giúp nắm bắt tâm lý khách hàng và giải quyết vấn đề hiệu quả.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges cloud -->
+        <div class="skills-cloud-wrap reveal-on-scroll">
+          <div class="cloud-title">Tổng quan các từ khóa năng lực:</div>
+          <div class="skills-pill-cloud">
+            <span class="pill">CapCut</span>
+            <span class="pill">Canva</span>
+            <span class="pill">Shopify Store</span>
+            <span class="pill">TikTok Shop</span>
+            <span class="pill">Video Editing</span>
+            <span class="pill">Banner Design</span>
+            <span class="pill">Thumbnail YouTube</span>
+            <span class="pill">Microsoft Excel</span>
+            <span class="pill">Microsoft Word</span>
+            <span class="pill">PowerPoint</span>
+            <span class="pill">Quản lý SKU & Kho</span>
+            <span class="pill">Xử lý đơn hàng</span>
+            <span class="pill">Tư vấn bán hàng</span>
+            <span class="pill">Nền tảng CNTT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-heading text-center reveal-on-scroll">
+          <span class="section-tag">Kết nối hợp tác</span>
+          <h2 class="section-title">Hãy cùng nhau tạo nên sự khác biệt</h2>
+          <p class="section-desc">
+            Tôi luôn sẵn sàng đón nhận các cơ hội công việc Full-time, Part-time, Internship hoặc Dự án trong mảng Editor và Vận hành Thương mại điện tử.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left: Contact Details Cards -->
+          <div class="contact-info-col reveal-on-scroll">
+            <div class="contact-info-card">
+              <div class="info-card-header">
+                <h3>Thông tin trực tiếp</h3>
+                <p>Bạn có thể liên hệ với tôi qua điện thoại, email hoặc để lại tin nhắn dưới đây:</p>
+              </div>
+
+              <!-- Contact Item: Phone -->
+              <div class="contact-card-item">
+                <div class="item-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </div>
+                <div class="item-content">
+                  <span class="item-label">Số điện thoại / Zalo</span>
+                  <a href="tel:0383799525" class="item-value">0383.799.525</a>
+                </div>
+                <button class="btn-copy" data-copy="0383799525" title="Sao chép số điện thoại">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Chép</span>
+                </button>
+              </div>
+
+              <!-- Contact Item: Email -->
+              <div class="contact-card-item">
+                <div class="item-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div class="item-content">
+                  <span class="item-label">Địa chỉ Email</span>
+                  <a href="mailto:ha9019951@gmail.com" class="item-value">ha9019951@gmail.com</a>
+                </div>
+                <button class="btn-copy" data-copy="ha9019951@gmail.com" title="Sao chép email">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Chép</span>
+                </button>
+              </div>
+
+              <!-- Contact Item: Location -->
+              <div class="contact-card-item">
+                <div class="item-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <div class="item-content">
+                  <span class="item-label">Khu vực làm việc</span>
+                  <span class="item-value">Hai Bà Trưng, Hà Nội (Onsite / Hybrid / Remote)</span>
+                </div>
+              </div>
+
+              <!-- Quick highlight box -->
+              <div class="status-available-box">
+                <div class="pulse-indicator"></div>
+                <div class="status-text">
+                  <strong>Trạng thái công việc:</strong> Hiện đang sẵn sàng tham gia ngay khi có cơ hội phù hợp.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Contact Form -->
+          <div class="contact-form-col reveal-on-scroll delay-1">
+            <div class="contact-form-card">
+              <div class="form-header">
+                <h3>Gửi lời nhắn nhanh</h3>
+                <p>Điền thông tin của bạn, tôi sẽ phản hồi trong thời gian sớm nhất!</p>
+              </div>
+
+              <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                  <label for="name">Họ và tên của bạn <span class="required">*</span></label>
+                  <input type="text" id="name" name="name" placeholder="Ví dụ: Nguyễn Văn A (Nhà tuyển dụng / Đối tác)" required>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="email">Địa chỉ Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="name@company.com" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="phone">Số điện thoại</label>
+                    <input type="tel" id="phone" name="phone" placeholder="09xxxxxxxx">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="subject">Chủ đề quan tâm</label>
+                  <select id="subject" name="subject">
+                    <option value="editor">Tuyển dụng vị trí Editor / Thiết kế Video & Ảnh</option>
+                    <option value="ecommerce">Tuyển dụng Vận hành Shopify & TikTok Shop</option>
+                    <option value="hybrid">Cả hai vai trò (Content & TMĐT)</option>
+                    <option value="freelance">Hợp tác dự án Freelance</option>
+                    <option value="other">Trao đổi khác</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="message">Nội dung trao đổi <span class="required">*</span></label>
+                  <textarea id="message" name="message" rows="4" placeholder="Nhập tóm tắt yêu cầu công việc hoặc lời nhắn của bạn..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block submit-btn" id="submitBtn">
+                  <span class="btn-text">Gửi tin nhắn</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <div class="footer-brand">
+          <span class="logo-circle">
+            <img src="assets/avatar.jpg" alt="Lê Vũ Hà" class="logo-avatar-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="logo-fallback">H</span>
+          </span>
+          <span class="brand-title">Lê Vũ Hà</span>
+        </div>
+        <p class="footer-tagline">
+          Editor Video & Visual • Chuyên viên Vận hành TMĐT (Shopify, TikTok Shop)
+        </p>
+      </div>
+
+      <div class="footer-center">
+        <div class="footer-nav">
+          <a href="#hero">Trang chủ</a>
+          <a href="#about">Về tôi</a>
+          <a href="#experience">Kinh nghiệm</a>
+          <a href="#skills">Kỹ năng</a>
+          <a href="#contact">Liên hệ</a>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <p class="copyright">
+          © 2026 <strong>Lê Vũ Hà</strong>. All rights reserved.
+        </p>
+        <p class="footer-subtext">
+          Được thiết kế với phong cách Tối giản & Hiện đại (Beige & Brown Theme)
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back To Top Floating Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
