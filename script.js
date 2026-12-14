@@ -362,7 +362,69 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 13. Tiện ích Thông báo Toast (Toast Notification)
+  // 13. Bộ lọc Dự án & Ấn phẩm (Projects Filter Tabs)
+  const projectFilterBtns = document.querySelectorAll('.project-filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  projectFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      projectFilterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-pfilter');
+      projectCards.forEach(card => {
+        const cat = card.getAttribute('data-pcat');
+        if (filter === 'all' || cat === filter) {
+          card.classList.remove('project-hidden');
+        } else {
+          card.classList.add('project-hidden');
+        }
+      });
+    });
+  });
+
+  // 14. Lightbox Modal Xem Ảnh Phóng To
+  const lightbox = document.getElementById('imageLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxBackdrop = document.getElementById('lightboxBackdrop');
+  const lightboxTriggers = document.querySelectorAll('[data-lightbox-src]');
+
+  function openLightbox(src, title) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = title || 'Xem trước thiết kế';
+    if (lightboxCaption) lightboxCaption.textContent = title || '';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  lightboxTriggers.forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const src = trigger.getAttribute('data-lightbox-src');
+      const title = trigger.getAttribute('data-lightbox-title');
+      if (src) openLightbox(src, title);
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
+      closeLightbox();
+    }
+  });
+
+  // 15. Tiện ích Thông báo Toast (Toast Notification)
   function showToast(message, type = 'info') {
     if (!toastContainer) return;
 
